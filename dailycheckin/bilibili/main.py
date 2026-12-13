@@ -36,7 +36,7 @@ class BiliBili(CheckIn):
         return list(
             filter(
                 lambda x: x["time"].split()[0] == today,
-                session.get(url=url).json().get("data").get("list"),
+                (session.get(url=url).json().get("data") or {}).get("list") or [],
             )
         )
 
@@ -55,7 +55,7 @@ class BiliBili(CheckIn):
         return list(
             filter(
                 lambda x: x["time"].split()[0] == today,
-                session.get(url=url).json().get("data").get("list"),
+                (session.get(url=url).json().get("data") or {}).get("list") or [],
             )
         )
 
