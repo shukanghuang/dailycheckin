@@ -203,6 +203,7 @@ class Tieba(CheckIn):
         }
 
     def main(self) -> str:
+        user_name = "未知用户"
         try:
             tbs, user_name = self.get_user_info()
             if not tbs:
